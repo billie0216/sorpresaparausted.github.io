@@ -1,0 +1,66 @@
+/* style.css */
+body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050505; /* Fondo negro profundo */
+    height: 100vh;
+    cursor: default; /* Cursor normal en la cortinilla, cambia a pointer en el botón */
+}
+
+canvas {
+    display: block;
+}
+
+#introCurtain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.9); /* Cortinilla casi negra transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* Asegura que esté por encima de todo */
+    transition: opacity 1s ease-out; /* Transición suave al desaparecer */
+}
+
+#introCurtain.hidden {
+    opacity: 0;
+    pointer-events: none; /* Permite clics a través una vez oculta */
+}
+
+#surpriseButton {
+    background: none;
+    border: none;
+    font-family: 'Arial Black', sans-serif;
+    font-size: 3em; /* Tamaño grande para que sea el foco */
+    color: #FF1493; /* Rosa neón */
+    padding: 20px 40px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-shadow: 0 0 10px #FF1493, 0 0 20px #FF1493, 0 0 30px #FF1493, 0 0 40px #FF1493; /* Brillo neón */
+    animation: neon-blink 1.5s infinite alternate; /* Animación de parpadeo */
+    transition: transform 0.2s ease-in-out; /* Pequeño efecto al hacer hover */
+    pointer-events: all; /* Asegura que se pueda hacer clic en el botón */
+}
+
+#surpriseButton:hover {
+    transform: scale(1.05); /* Ligeramente más grande al pasar el mouse */
+}
+
+@keyframes neon-blink {
+    0% {
+        opacity: 1;
+        text-shadow: 0 0 5px #FF1493, 0 0 10px #FF1493, 0 0 15px #FF1493, 0 0 20px #FF1493;
+    }
+    50% {
+        opacity: 0.7; /* Baja un poco la opacidad */
+        text-shadow: 0 0 2px #FF1493, 0 0 5px #FF1493, 0 0 8px #FF1493, 0 0 10px #FF1493;
+    }
+    100% {
+        opacity: 1;
+        text-shadow: 0 0 5px #FF1493, 0 0 10px #FF1493, 0 0 15px #FF1493, 0 0 20px #FF1493;
+    }
+}
